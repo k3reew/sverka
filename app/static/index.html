@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сверка — сравнение документов</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <span class="wordmark"><span class="brand-mark" aria-hidden="true"></span>Сверка</span>
+      <span class="local" id="readiness" role="status">Проверка модели</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>Сравнение документов</h1>
+      <p>Найдите изменения в требованиях и проверьте их по исходным формулировкам.</p>
+    </div>
+    <form id="upload">
+      <div class="form-heading">
+        <h2>Исходные документы</h2>
+        <button id="swap" class="quiet" type="button" disabled><span aria-hidden="true">⇄</span> Поменять местами</button>
+      </div>
+      <div class="columns">
+        <label class="file left">
+          <span class="side"><span class="index" aria-hidden="true">Л</span> Левый документ</span>
+          <input id="left" name="left" type="file" accept=".docx,.pdf" required aria-describedby="input-help">
+          <span class="picker">
+            <span class="sheet" aria-hidden="true"></span>
+            <span class="file-label" id="left-name">Выбрать файл</span>
+            <span class="file-info" id="left-info">или перетащить сюда</span>
+          </span>
+        </label>
+        <label class="file right">
+          <span class="side"><span class="index" aria-hidden="true">П</span> Правый документ</span>
+          <input id="right" name="right" type="file" accept=".docx,.pdf" required aria-describedby="input-help">
+          <span class="picker">
+            <span class="sheet" aria-hidden="true"></span>
+            <span class="file-label" id="right-name">Выбрать файл</span>
+            <span class="file-info" id="right-info">или перетащить сюда</span>
+          </span>
+        </label>
+      </div>
+      <div class="form-footer">
+        <p id="input-help">DOCX и PDF, включая сканы <span>·</span> До 100 страниц и 100 МБ на файл</p>
+        <button id="submit" class="primary" type="submit" disabled>Сравнить документы <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+    <div id="error" role="alert" hidden></div>
+    <section id="progress" class="progress" aria-live="polite" hidden>
+      <div class="progress-line"><strong id="stage"></strong><span id="stage-count"></span></div>
+      <progress id="meter" aria-label="Ход сравнения"></progress>
+      <button id="cancel" type="button" class="quiet cancel" hidden>Отменить сравнение</button>
+    </section>
+    <section id="report" class="report" aria-labelledby="report-title" hidden>
+      <div class="report-header">
+        <div>
+          <h2 id="report-title" tabindex="-1">Результат сравнения</h2>
+          <p id="report-meta"></p>
+        </div>
+        <a id="download" class="quiet download" download="comparison.pdf">Скачать PDF <span aria-hidden="true">↓</span></a>
+      </div>
+      <div id="coverage" class="coverage" hidden></div>
+      <ul id="counts" class="counts" aria-label="Количество по типам изменений"></ul>
+      <label class="filter">Показать <select id="filter"></select></label>
+      <div id="findings"></div>
+      <details id="unchanged" class="unchanged" hidden>
+        <summary id="unchanged-label"></summary>
+        <div id="unchanged-list"></div>
+      </details>
+    </section>
+  </main>
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="dialog-heading">
+      <div>
+        <strong id="preview-title">Страница документа</strong>
+        <div id="preview-meta"></div>
+      </div>
+      <form method="dialog"><button type="submit" class="quiet">Закрыть</button></form>
+    </div>
+    <p id="preview-status" role="status"></p>
+    <div id="preview-page"></div>
+  </dialog>
+</body>
+</html>

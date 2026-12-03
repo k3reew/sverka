@@ -1,0 +1,18 @@
+[
+  {
+    "left": "corpus/old.pdf",
+    "right": "corpus/new.docx",
+    "expected": [
+      {
+        "kind": "changed",
+        "left": {"page": 2, "text": "в течение 10 рабочих дней"},
+        "right": {"page": 3, "text": "в течение 20 рабочих дней"},
+        "topics": ["deadline"]
+      },
+      {
+        "kind": "right_only",
+        "right": {"page": 4, "text": "Ответственный за проверку отчёта"}
+      }
+    ]
+  }
+]
